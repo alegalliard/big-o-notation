@@ -1,3 +1,4 @@
+import { FileWarningIcon, LucideMessageCircleWarning } from 'lucide-react';
 import Link from 'next/link';
 
 export default function TwoSum() {
@@ -70,22 +71,29 @@ export default function TwoSum() {
       <h3>Análise de complexidade</h3>
       <p>
         <strong>Tempo:</strong> O(n²) <br />O array é percorrido 2x. Para cada ponteiro,
-        <pre>
-          <code>
-            {`
+      </p>
+
+      <pre>
+        <code>
+          {`
 for(let i = 0; i< nums.length; i++) { //aqui já é um O(n) de tempo
     for(let j = i+1; j < nums.length; j++) { // adiciona outro O(n) de tempo, por isso fica O(n²)
     `}
-          </code>
-        </pre>
-      </p>
+        </code>
+      </pre>
       <p>
         <strong>Espaço: O(1)</strong> <br />
         Não depende do tamanho do array input, então ele só usa o tempo constante.
       </p>
 
-      <p className="text-green-500">
-        Ou seja, essa solução tem um trade-off entre complexidade de tempo e complexidade de espaço
+      <p className="text-green-600">
+        Ou seja, essa solução tem um trade-off entre complexidade de tempo e complexidade de espaço.
+      </p>
+
+      <p>
+        Não é possível afirmar que a força bruta necessariamente será mais rápida para entradas
+        pequenas. E sim que ela pode ser suficientemente eficiente para atender aos requisitos do
+        negócio.
       </p>
 
       <p>
@@ -94,12 +102,32 @@ for(let i = 0; i< nums.length; i++) { //aqui já é um O(n) de tempo
         custo computacional adicional é aceitável.
       </p>
 
+      <h3>Outros cenários práticos</h3>
+      <p>
+        - Front-end Detectar: interseções entre poucos elementos gráficos em um canvas; <br />-
+        E-commerce Encontrar dois produtos de uma pequena seleção que correspondam a um orçamento.{' '}
+        <br />- Back-end Comparar pares de registros dentro de um lote pequeno e limitado. <br />-
+        Agenda Identificar conflitos entre os compromissos de um único dia.
+      </p>
+
+      <p className="text-green-600">
+        <LucideMessageCircleWarning />
+        Importante: otimizar um algoritmo e escolher a solução mais adequada para um problema são
+        competências diferentes.
+      </p>
+
+      <h4>Entrevistas</h4>
+
       <p>
         <strong>Explicando isso em inglês:</strong> The brute-force approach is less time-efficient
         because it has a quuadratic time complexity of O(n²). However, it is more space-efficient
         because it requires only O(1) auxiliary space. Using a hash map improves time complexity to
         O(n) on average, at the cost of O(n) additional space. Thos os a classic time-space
-        trade-off.
+        trade-off. <br />
+        Although the brute-force approach has a quadratic time complexity, it can be a reasonable
+        choice when the input size is small and bounded. In such scenarios, its constant auxiliary
+        space complexity and implementation simplicity may outweigh the benefits of a more complex
+        optimization.
       </p>
     </>
   );
