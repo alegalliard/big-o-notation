@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check-prettier": "npx prettier --check .",
+    "fix-format-prettier": "npx prettier --write .",
+    "code-quality": "npx eslint .",
+    "fix-problems-eslint": "npx eslint . --fix",
+    "type-error-check": "npx tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
