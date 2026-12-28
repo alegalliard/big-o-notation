@@ -1,13 +1,19 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Home, Icon, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 const menuItems = [{ label: 'Início', href: '/', icon: Home }];
 
-export default function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
+interface SidebarPropsI {
+  isOpen: boolean;
+  onToggle: () => void
+}
+
+export default function Sidebar({
+  isOpen,
+  onToggle
+}: SidebarPropsI) {
 
   return (
     <aside
@@ -22,7 +28,7 @@ export default function Sidebar() {
       <div className='flex h16 items-center justify-end px-4'>
         <button
           type='button'
-          onClick={() => setIsOpen((prev) => !prev)}
+          onClick={() => onToggle()}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Recolher menu' : 'Expandir menu'}
           className='rounded p-1 hover:bg-slate-700'
