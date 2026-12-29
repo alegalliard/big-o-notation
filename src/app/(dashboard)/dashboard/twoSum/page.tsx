@@ -1,3 +1,4 @@
+import CodeBlock from '@/app/components/CodeBlock';
 import { FileWarningIcon, LucideMessageCircleWarning } from 'lucide-react';
 import Link from 'next/link';
 
@@ -73,14 +74,14 @@ export default function TwoSum() {
         <strong>Tempo:</strong> O(n²) <br />O array é percorrido 2x. Para cada ponteiro,
       </p>
 
-      <pre>
-        <code>
-          {`
-for(let i = 0; i< nums.length; i++) { //aqui já é um O(n) de tempo
-    for(let j = i+1; j < nums.length; j++) { // adiciona outro O(n) de tempo, por isso fica O(n²)
-    `}
-        </code>
-      </pre>
+      <CodeBlock
+        lang="typescript"
+        code={`for (let i = 0; i < nums.length; i++) { //aqui já é um O(n) de tempo
+  for (let j = i + 1; j < nums.length; j++) { // adiciona outro O(n) de tempo, por isso fica O(n²) 
+  }
+}`}
+      />
+
       <p>
         <strong>Espaço: O(1)</strong> <br />
         Não depende do tamanho do array input, então ele só usa o tempo constante.
@@ -114,6 +115,52 @@ for(let i = 0; i< nums.length; i++) { //aqui já é um O(n) de tempo
         <LucideMessageCircleWarning />
         Importante: otimizar um algoritmo e escolher a solução mais adequada para um problema são
         competências diferentes.
+      </p>
+
+      <h3>Questões matemáticas</h3>
+      <p>
+        A complexidade de tempo do algoritmo cresce quadraticamente em relação ao tamanho da
+        entrada, pois analisando como a quantidade de operações cresce em função da quantidade de
+        elementos {`(n)`}.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tamanho da entrada (n)</th>
+            <th>Máximo de comparações</th>
+            <th>
+              Ex de soma <sup>*</sup>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10</td>
+            <td>45</td>
+            <td>9+8+7+6+5+4+3+2+1</td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td>190</td>
+            <td>189+188+(...)+2+1</td>
+          </tr>
+          <tr>
+            <td>40</td>
+            <td>780</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Matematicamente, a quantidade de comparações em cada iteração é: <em>n-i-1</em>
+      </p>
+
+      <p>
+        <sup>*</sup> um elemento não pode formar um par consigo mesmo, por isso a contagem começa no
+        tamanho do array - 1. na primeira iteração, tem 10 elementos, mas um deles já foi escolhido.
+        Portanto, restam apenas 9 para comparação.
       </p>
 
       <h4>Entrevistas</h4>

@@ -81,4 +81,14 @@ body {
   hr {
     @apply mt-8 mb-8;
   }
+
+  table tr {
+    @apply border-b-slate-400;
+    border-bottom-width: 1px;
+  }
+
+  table td,
+  table th {
+    @apply px-1.5 py-2;
+  }
 }
